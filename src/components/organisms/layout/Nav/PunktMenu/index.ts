@@ -1,1 +1,0 @@
-export { PunktMenu } from "./PunktMenu";

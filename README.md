@@ -2,7 +2,7 @@
 
 Persönliches Portfolio von Leon Hebeisen, Lernender Applikationsentwickler EFZ: Projekte, Werdegang und Kontakt.
 
-**Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Resend für das Kontaktformular.
+**Stack:** Astro 7 (Node-Adapter), TypeScript, Tailwind CSS v4.
 
 ## Lokal starten
 
@@ -11,11 +11,10 @@ Voraussetzungen: Node 22 (`.nvmrc`) und pnpm (über corepack).
 ```bash
 corepack enable
 pnpm install
-cp .env.example .env   # RESEND_API_KEY eintragen, sonst schlägt nur das Kontaktformular fehl
-pnpm dev               # http://localhost:3000
+pnpm dev               # http://localhost:4321
 ```
 
-Weitere Befehle: `pnpm build`, `pnpm start`, `pnpm lint`.
+Weitere Befehle: `pnpm build` (inkl. `astro check`), `pnpm preview`, `pnpm lint`, `pnpm format`.
 
 ## Deployment
 
@@ -23,4 +22,4 @@ Ein Push auf `dev` oder `main` startet die CI (ESLint und Docker-Build). Ist sie
 
 ## Für Mitwirkende
 
-Architektur und Konventionen (Atomic Design, Transitions, Inhalte in `src/constants/`) stehen in [`CLAUDE.md`](CLAUDE.md). Gearbeitet wird mit Git Flow: Feature-Branches von `dev`, Releases über `release/x.y.z` nach `main`.
+Architektur und Konventionen (Inhalte in `src/constants/`) stehen in [`CLAUDE.md`](CLAUDE.md). Gearbeitet wird mit Git Flow: Feature-Branches von `dev`, Releases über `release/x.y.z` nach `main`.

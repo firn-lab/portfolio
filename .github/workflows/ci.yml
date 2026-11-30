@@ -26,7 +26,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
 
-  # Replaces a separate `pnpm build`: the run target builds the app incl. typecheck.
+  # Replaces a separate `pnpm build`: the run target builds the app incl. `astro check`.
   build:
     runs-on: ubuntu-latest
     steps:

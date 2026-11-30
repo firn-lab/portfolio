@@ -33,7 +33,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          target: ${{ env.BRANCH == 'main' && 'run' || 'dev' }}
+          target: run
           push: true
           tags: ghcr.io/firn-lab/portfolio:${{ env.BRANCH == 'main' && 'latest' || 'dev' }}
           cache-from: type=gha

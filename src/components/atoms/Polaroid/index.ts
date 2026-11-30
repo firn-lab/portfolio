@@ -1,1 +1,0 @@
-export { Polaroid } from "./Polaroid";
