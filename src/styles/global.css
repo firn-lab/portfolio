@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /* Dark is the default theme; light only via [data-theme="light"]. */
 @custom-variant dark (&:where(:root:not([data-theme="light"]) *));
@@ -288,4 +289,19 @@ header:has([data-menu-open]) > div:first-child svg {
    tints the bottom bar). !important: beats the theme toggler pinning the old colour inline during its reveal. */
 html:has([data-menu-tint]) {
   background-color: var(--accent) !important;
+}
+
+/* Typography plugin (`prose`, Markdown content) on the site tokens; its default grays don't exist here. */
+.prose {
+  --tw-prose-body: var(--muted);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--fg);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--line);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--fg);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-code: var(--fg);
 }

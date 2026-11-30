@@ -1,8 +1,4 @@
-/** Text alternative for the whole cloud (it shows icons only). */
-export const SKILLS_LABEL =
-  "Icon-Wolke mit den Technologien, mit denen ich arbeite";
-
-/** Technologies for the cloud on the about page. */
+/** Technologies I work with. */
 export const SKILLS = [
   "Java",
   "Spring",
