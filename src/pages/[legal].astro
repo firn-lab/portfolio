@@ -1,5 +1,9 @@
 ---
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { getCollection, render } from "astro:content";
+import { MDX_COMPONENTS } from "@/components/react/mdxComponents";
+import Typography from "@/components/react/Typography";
 import Layout from "@/layouts/Layout.astro";
 
 export async function getStaticPaths() {
@@ -8,19 +12,28 @@ export async function getStaticPaths() {
 }
 
 const { page } = Astro.props;
-const { title, description } = page.data;
+const { title, description, back } = page.data;
 const { Content } = await render(page);
 ---
 
 <!-- legal pages stay reachable but out of search results (and the sitemap) -->
 <Layout title={title} description={description} noindex>
-  <div class="flex flex-col gap-16 page-x pt-12 pb-16 md:gap-24 md:pb-24">
-    <h1 class="-my-[0.15em] overflow-clip py-[0.15em] font-display text-display-md font-bold text-balance">
+  <section class="mx-auto max-w-4xl px-4 py-16 sm:px-10 sm:py-20 lg:px-16">
+    <Typography variant="h1" className="mb-8">
       {title}
-      <span class="text-accent">.</span>
-    </h1>
-    <div class="prose max-w-3xl md:prose-lg prose-headings:font-display prose-headings:font-normal">
-      <Content />
-    </div>
-  </div>
+      <span class="text-primary">.</span>
+    </Typography>
+    <a href="/" class="link group my-5 flex items-center gap-1">
+      <HugeiconsIcon
+        icon={ArrowLeft01Icon}
+        size={16}
+        aria-hidden="true"
+        className="opacity-0 transition duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none"
+      />
+      <span class="-translate-x-2 font-bold transition duration-200 ease-out group-hover:translate-x-0 group-focus-visible:translate-x-0 pointer-coarse:translate-x-0 motion-reduce:transition-none">
+        {back}
+      </span>
+    </a>
+    <Content components={MDX_COMPONENTS} />
+  </section>
 </Layout>

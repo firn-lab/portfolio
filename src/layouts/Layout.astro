@@ -1,6 +1,8 @@
 ---
 import { Font } from "astro:assets";
 import Footer from "@/components/Footer.astro";
+import ThemeHead from "@/components/ThemeHead.astro";
+import SmoothScroll from "@/components/react/SmoothScroll";
 import {
   EMPLOYER,
   JOB_TITLE,
@@ -9,9 +11,9 @@ import {
   SITE_TITLE,
   SITE_URL,
   SOCIAL_LINKS,
-  THEME_COLOR,
 } from "@/constants/site";
 import "@/styles/global.css";
+import NavBar from "@/components/NavBar.astro";
 
 type Props = {
   /** Page title without the site name; omitted on the start page. */
@@ -60,7 +62,7 @@ const SITE_JSON_LD = {
 };
 ---
 
-<html lang="de" class="antialiased">
+<html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -69,8 +71,8 @@ const SITE_JSON_LD = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     {robots && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content={THEME_COLOR} />
-    <!-- the site has its own dark theme; stops Dark Reader from rewriting it -->
+    <ThemeHead />
+    <!-- the site has its own light/dark themes; stops Dark Reader from rewriting them -->
     <meta name="darkreader-lock" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="de_CH" />
@@ -89,10 +91,14 @@ const SITE_JSON_LD = {
       set:html={JSON.stringify(SITE_JSON_LD)}
     />
   </head>
-  <body class="flex min-h-dvh flex-col bg-bg font-sans text-fg antialiased">
-    <main id="main" class="flex-1 overflow-x-clip">
-      <slot />
-    </main>
-    <Footer />
+  <body>
+    <div class="flex min-h-dvh flex-col">
+      <NavBar />
+      <main id="main" class="grow">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <SmoothScroll client:only="react" />
   </body>
 </html>

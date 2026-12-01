@@ -1,0 +1,20 @@
+---
+import { Highlighter } from "@/components/ui/highlighter";
+
+/** MDX link with Magic UI's hand-drawn underline, mapped as `a` in AboutSection (MDX_COMPONENTS renders static, an .astro mapping can hydrate). */
+type Props = { href: string };
+const { href } = Astro.props;
+---
+
+<a href={href} class="text-primary">
+  <Highlighter
+    client:visible
+    action="underline"
+    color="var(--primary)"
+    iterations={1}
+    strokeWidth={3}
+    isView
+  >
+    <slot />
+  </Highlighter>
+</a>

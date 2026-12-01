@@ -1,0 +1,15 @@
+---
+import Themes from "astro-themes";
+import { THEME_COLOR } from "@/constants/site";
+---
+
+<!-- In <head>, before first paint: astro-themes sets data-theme (localStorage, else system); the inline script follows it with the browser bar colour, also on toggle, tab sync and OS change. -->
+<meta name="theme-color" />
+<Themes defaultTheme="dark" />
+<script is:inline define:vars={{ THEME_COLOR }}>
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => (meta.content = THEME_COLOR[root.dataset.theme]);
+  sync();
+  new MutationObserver(sync).observe(root, { attributeFilter: ["data-theme"] });
+</script>

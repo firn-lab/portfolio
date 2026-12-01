@@ -1,22 +1,11 @@
 ---
-type Props = { text: string };
+import HintIsland from "@/components/react/Hint";
 
+/** `<Hint text="…">` in about.mdx without import or directive; registered in AboutSection, hydrates the React Hint here. */
+type Props = { text: string };
 const { text } = Astro.props;
-const id = `hint-${crypto.randomUUID()}`;
 ---
 
-<!-- Word with a tooltip: native popover, anchored to the button it opens from (no JS). -->
-<button
-  type="button"
-  popovertarget={id}
-  class="cursor-help text-fg underline decoration-accent decoration-2 underline-offset-4"
->
+<HintIsland client:visible text={text}>
   <slot />
-</button>
-<span
-  id={id}
-  popover
-  class="inset-auto m-0 mb-2 max-w-xs rounded-control border border-line bg-bg-2 px-3 py-2 text-sm text-fg [position-area:top] [position-try-fallbacks:flip-block]"
->
-  {text}
-</span>
+</HintIsland>

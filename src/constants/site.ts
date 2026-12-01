@@ -10,7 +10,8 @@ export const EMAIL = "contact@leonhebeisen.com";
 export const GITHUB_URL = "https://github.com/lelelon225";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/leonhebeisen";
 export const EMPLOYER_URL = "https://noseryoung.ch/team-members/leon-hebeisen/";
-export const THEME_COLOR = "#0a0d0b";
+/** Browser bar colour per theme, matches `--background` in global.css. */
+export const THEME_COLOR = { light: "#fafafa", dark: "#000000" } as const;
 
 /** `featured`: large row on the contact page. */
 export const SOCIAL_PROFILES: {

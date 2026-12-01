@@ -1,5 +1,6 @@
 ---
-import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
+import { Github01Icon, Linkedin01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import Logo from "@/assets/logo.svg";
 import { OUTSIDE_NAV_LINKS } from "@/constants/nav";
 import {
@@ -13,59 +14,67 @@ import {
 } from "@/constants/site";
 
 const SOCIALS = [
-  { label: "GitHub", href: GITHUB_URL, Icon: GitHubLogoIcon },
-  { label: "LinkedIn", href: LINKEDIN_URL, Icon: LinkedInLogoIcon },
+  { label: "GitHub", href: GITHUB_URL, icon: Github01Icon },
+  { label: "LinkedIn", href: LINKEDIN_URL, icon: Linkedin01Icon },
 ];
-
-// Accent links with an accent underline (`lnk` sets the hover).
-const LINK = "lnk border-accent/40 text-accent";
 ---
 
 <!-- Contact | logo | profiles, then copyright and legal links; stacked logo-first on mobile. -->
-<footer class="w-full border-t border-line text-sm">
-  <div class="flex flex-col items-center gap-8 page-x py-16 md:grid md:grid-cols-3 md:justify-items-center md:py-24">
-    <div class="order-2 flex flex-col items-center md:order-0">
-      <a href={`mailto:${EMAIL}`} class={LINK}>
-        {EMAIL}
-      </a>
-    </div>
-    <a
-      href="/"
-      class="order-1 flex shrink-0 items-center justify-center md:order-0"
-    >
-      <!-- LH mark; `text-fg` flips black/white with the theme. -->
-      <Logo class="h-12 w-auto text-fg" aria-hidden="true" />
-    </a>
-    <div class="order-3 flex gap-5 md:order-0">
-      {SOCIALS.map(({ label, href, Icon }) => (
-        <a
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={label}
-          class="text-accent transition-colors hover:text-fg"
-        >
-          <Icon className="size-5" aria-hidden="true" />
+<footer>
+  <hr />
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-10 sm:py-16 lg:px-16">
+    <div class="grid grid-cols-1 items-center justify-center gap-10 md:grid-cols-3">
+      <div class="flex flex-col items-center">
+        <a href={`mailto:${EMAIL}`} class="link text-sm">
+          {EMAIL}
         </a>
-      ))}
+      </div>
+      <a
+        href="/"
+        class="order-first flex justify-center text-foreground md:order-0"
+        aria-label={SITE_NAME}
+      >
+        <Logo height="48" aria-hidden="true" />
+      </a>
+      <div class="flex items-center justify-center gap-6">
+        {SOCIALS.map(({ label, href, icon }) => (
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={label}
+            class="link"
+          >
+            <HugeiconsIcon icon={icon} size={20} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
     </div>
   </div>
-  <div class="flex flex-col items-center gap-2 border-t border-line page-x py-8 text-center text-xs text-muted md:text-[13px]">
+  <hr />
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-8 sm:px-10 lg:px-16">
+    <!-- cross-origin, so no CSS inside: the filter paints every drawn pixel in the accent
+         (transparent background, so only the text) -->
+    <svg class="absolute size-0" aria-hidden="true">
+      <filter id="webring-accent" color-interpolation-filters="sRGB">
+        <feFlood style="flood-color: var(--primary)" />
+        <feComposite in2="SourceAlpha" operator="in" />
+      </filter>
+    </svg>
     <iframe
       src="https://tawaki.sh/navigation"
       title="tawaki webring"
-      loading="lazy"
-      class="h-20 w-full border-0 scheme-light dark:invert dark:hue-rotate-180"
+      class="h-20 w-full border-0 scheme-light filter-[url(#webring-accent)]"
     ></iframe>
-    <p>
-      © {new Date().getFullYear()} {SITE_NAME}. {ROLE} bei{" "}
-      <a href={EMPLOYER_URL} target="_blank" rel="noreferrer" class={LINK}>
+    <p class="text-center text-xs">
+      {`© ${new Date().getFullYear()} ${SITE_NAME}. ${ROLE} bei `}
+      <a href={EMPLOYER_URL} target="_blank" rel="noreferrer" class="link">
         {EMPLOYER}
       </a>
     </p>
     <div class="flex gap-4">
       {OUTSIDE_NAV_LINKS.map(({ href, label }) => (
-        <a href={href} class={LINK}>
+        <a href={href} class="link text-xs">
           {label}
         </a>
       ))}

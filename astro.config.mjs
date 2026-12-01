@@ -1,15 +1,15 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 import node from "@astrojs/node";
-import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://leonhebeisen.com",
   adapter: node({ mode: "standalone" }),
-  integrations: [mdx(), react()],
   vite: { plugins: [tailwindcss()] },
+  integrations: [mdx(), react()],
   fonts: [
     // Redaction 50 and Tiny5 Duo: local woff2, subset to Latin (OFL, licences next to the files).
     {

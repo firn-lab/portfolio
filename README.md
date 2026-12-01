@@ -2,7 +2,7 @@
 
 Persönliches Portfolio von Leon Hebeisen, Lernender Applikationsentwickler EFZ: Projekte, Werdegang und Kontakt.
 
-**Stack:** Astro 7 (Node-Adapter), TypeScript, Tailwind CSS v4.
+**Stack:** Astro 7 (Node-Adapter), TypeScript, Radix Themes (React-Islands).
 
 ## Lokal starten
 

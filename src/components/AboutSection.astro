@@ -1,0 +1,23 @@
+---
+import { MDX_COMPONENTS } from "@/components/react/mdxComponents";
+import HighlightLink from "@/components/HighlightLink.astro";
+import Hint from "@/components/Hint.astro";
+import Typography from "@/components/react/Typography";
+import { getEntry, render } from "astro:content";
+
+const page = await getEntry("about", "about");
+if (!page) throw new Error("src/content/about/about.mdx fehlt");
+const { title, role } = page.data;
+const { Content } = await render(page);
+---
+
+<section class="mx-auto max-w-4xl px-4 py-16 sm:px-10 sm:py-20 lg:px-16">
+  <Typography variant="h1">
+    {title}
+    <span class="text-primary">.</span>
+  </Typography>
+  <Typography variant="quote" as="h2" className="mb-8">
+    {role}
+  </Typography>
+  <Content components={{ ...MDX_COMPONENTS, a: HighlightLink, Hint }} />
+</section>
