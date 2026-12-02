@@ -22,7 +22,7 @@ export const PRIVACY_PAGE = {
     },
     {
       heading: "Hosting und Server-Logs",
-      text: "Die Website läuft auf meinem eigenen Server und ist über Cloudflare (Tunnel) erreichbar. Cloudflare verarbeitet dabei technisch den Datenverkehr, etwa die IP-Adresse; dafür gilt die Datenschutzerklärung von Cloudflare. Auf meinem Server werden keine Zugriffsprotokolle mit IP-Adressen gespeichert.",
+      text: "Die Website läuft auf meinem eigenen Server. Erreichbar ist sie über einen gemieteten Server der Contabo GmbH in einem Rechenzentrum in der EU, der die Anfragen verschlüsselt an meinen Server weiterleitet; Contabo ist dabei Auftragsbearbeiter. Auf diesem Server werden zur Sicherheit Zugriffsprotokolle mit IP-Adresse, Zeitpunkt und aufgerufener Seite gespeichert und nach 14 Tagen gelöscht. Cloudflare stellt nur die Namensauflösung (DNS) bereit, der Datenverkehr selbst läuft nicht über Cloudflare.",
     },
     {
       heading: "Cookies und lokale Speicherung",
@@ -38,7 +38,7 @@ export const PRIVACY_PAGE = {
     },
     {
       heading: "Deine Rechte",
-      text: "Du kannst Auskunft über deine Daten verlangen sowie deren Berichtigung oder Löschung. Schreib mir dazu an die E-Mail-Adresse im Impressum. Stand: 30. Oktober 2026.",
+      text: "Du kannst Auskunft über deine Daten verlangen sowie deren Berichtigung oder Löschung. Schreib mir dazu an die E-Mail-Adresse im Impressum. Stand: 2. Dezember 2026.",
     },
   ],
 } as const;
