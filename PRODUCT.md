@@ -35,7 +35,7 @@ Name «Leon Hebeisen», Logo `public/logo.svg`, Portrait `public/about/portrait.
 ## Evidence on Hand
 
 - Recur: Habit- und Task-Tracker als PWA (Spring Boot 4 / Java 25, Postgres, JWT + Google OAuth2/OIDC, Next.js/React/TypeScript nach Atomic Design); Screenshots desktop/mobile und Showreel in `public/`.
-- Homeserver: Docker-Compose-Stack, Portainer, Cloudflare Tunnel, Deployment per self-hosted Runner, tägliche Backups mit Off-Site-Kopie.
+- Homeserver: Docker-Compose-Stack, Portainer, öffentlich über einen VPS (NPMplus, WireGuard), Deployment per self-hosted Runner, tägliche Backups mit Off-Site-Kopie.
 - Nicht vorhanden und nicht zu erfinden: Testimonials, Kundenreferenzen, Zertifikate, Zahlen/Benchmarks, weitere Case Studies.
 
 ## Product Principles

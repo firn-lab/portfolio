@@ -1,5 +1,5 @@
 # Deployment auf dem Homeserver (/srv/portfolio, RESEND_API_KEY in /srv/portfolio/.env).
-# cloudflared läuft im homelab-Stack und erreicht die Container per Name über das externe Netz "tunnel".
+# Öffentlich über NPMplus auf dem VPS (firn-lab/homelab), der die Ports über WireGuard auf 10.10.0.2 erreicht.
 services:
   portfolio:
     image: ghcr.io/firn-lab/portfolio:latest
@@ -7,8 +7,8 @@ services:
     restart: unless-stopped
     environment:
       - RESEND_API_KEY=${RESEND_API_KEY:-}
-    networks:
-      - tunnel
+    ports:
+      - "10.10.0.2:3010:3000"
 
   portfolio-dev:
     image: ghcr.io/firn-lab/portfolio:dev
@@ -16,9 +16,5 @@ services:
     restart: unless-stopped
     environment:
       - RESEND_API_KEY=${RESEND_API_KEY:-}
-    networks:
-      - tunnel
-
-networks:
-  tunnel:
-    external: true
+    ports:
+      - "10.10.0.2:3011:3000"
