@@ -7,9 +7,6 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 FROM base AS build
-# true on dev: pages get robots noindex
-ARG NOINDEX=false
-ENV NOINDEX=$NOINDEX
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN pnpm build

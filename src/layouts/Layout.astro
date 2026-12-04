@@ -26,8 +26,6 @@ type Props = {
 const { title, description = SITE_DESCRIPTION, noindex } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
-// NOINDEX is a Docker build arg: keeps dev.leonhebeisen.com out of search results
-const robots = noindex || import.meta.env.NOINDEX === "true";
 
 const PERSON = { "@id": `${SITE_URL}/#person` };
 
@@ -70,7 +68,7 @@ const SITE_JSON_LD = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-    {robots && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex" />}
     <ThemeHead />
     <!-- the site has its own light/dark themes; stops Dark Reader from rewriting them -->
     <meta name="darkreader-lock" />

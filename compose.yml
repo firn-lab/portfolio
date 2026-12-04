@@ -1,16 +1,11 @@
-# Deployment auf dem Homeserver (/srv/portfolio).
-# Öffentlich über NPMplus auf dem VPS (firn-lab/homelab), der die Ports über WireGuard auf 10.10.0.2 erreicht.
+# Komodo-Stack auf dem Homeserver: baut aus dem main-Branch, Deploy per GitHub-Webhook.
+# Öffentlich über NPMplus auf dem VPS (firn-lab/homelab), der den Port über WireGuard auf 10.10.0.2 erreicht.
 services:
   portfolio:
-    image: ghcr.io/firn-lab/portfolio:latest
+    build:
+      context: .
+      target: run
     container_name: portfolio-www
     restart: unless-stopped
     ports:
       - "10.10.0.2:3010:3000"
-
-  portfolio-dev:
-    image: ghcr.io/firn-lab/portfolio:dev
-    container_name: portfolio-dev
-    restart: unless-stopped
-    ports:
-      - "10.10.0.2:3011:3000"
