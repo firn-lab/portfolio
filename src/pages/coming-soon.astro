@@ -4,16 +4,23 @@ import Typography from "@/components/react/Typography";
 import ScrollVelocity from "@/components/ui/ScrollVelocity";
 ---
 
-<Layout title="Coming soon">
-  <section class="flex items-center mx-auto w-full min-h-dvh justify-center px-4 py-16 sm:py-20">
-    <Typography variant="h1" as="div">
-      <ScrollVelocity
-        texts={["Coming Soon", "Website im aufbau"]}
-        client:load
-        className="font-heading"
-        fontSize={200}
-        draggable
-      />
-    </Typography>
-  </section>
+<Layout title="Coming soon" fill>
+  <!-- The island is display: contents, so its root <section> is a flex item here; each row
+       is a size container and its font size follows the row height. -->
+  <Typography
+    variant="h1"
+    as="div"
+    className="flex min-h-0 grow flex-col py-6 sm:py-10 [&_section]:flex [&_section]:min-h-0 [&_section]:flex-1 [&_section]:flex-col"
+  >
+    <ScrollVelocity
+      texts={["Coming Soon", "Website im Aufbau", "Coming Soon"]}
+      client:load
+      className="font-heading"
+      parallaxClassName="flex min-h-0 flex-1 items-center [container-type:size]"
+      fontSize="min(85cqh, 25cqw)"
+      numCopies={3}
+      scrollerStyle={{ filter: "none", willChange: "transform" }}
+      draggable
+    />
+  </Typography>
 </Layout>

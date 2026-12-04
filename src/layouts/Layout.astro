@@ -21,9 +21,11 @@ type Props = {
   description?: string;
   /** Keeps the page out of search results (legal pages). */
   noindex?: boolean;
+  /** Nav and `main` fill the first screen, the footer follows below the fold. */
+  fill?: boolean;
 };
 
-const { title, description = SITE_DESCRIPTION, noindex } = Astro.props;
+const { title, description = SITE_DESCRIPTION, noindex, fill } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 
@@ -90,18 +92,19 @@ const SITE_JSON_LD = {
     />
     <script
       defer
-      src="https://umami.leonhebeisen.com/script.js"
+      src="/p/s.js"
       data-website-id="38cc23bf-1b69-4bf7-9b01-12fb5ff55233"
     />
   </head>
   <body>
-    <div class="flex min-h-dvh flex-col">
+    <div class:list={["flex flex-col", fill ? "h-dvh" : "min-h-dvh"]}>
       <NavBar />
-      <main id="main" class="grow">
+      <main id="main" class:list={["grow", fill && "flex min-h-0 flex-col"]}>
         <slot />
       </main>
-      <Footer />
+      {!fill && <Footer />}
     </div>
+    {fill && <Footer />}
     <SmoothScroll />
   </body>
 </html>
