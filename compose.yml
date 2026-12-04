@@ -1,20 +1,16 @@
 # Deployment auf dem Homeserver (/srv/portfolio).
-# cloudflared läuft im homelab-Stack und erreicht die Container per Name über das externe Netz "tunnel".
+# Öffentlich über NPMplus auf dem VPS (firn-lab/homelab), der die Ports über WireGuard auf 10.10.0.2 erreicht.
 services:
   portfolio:
     image: ghcr.io/firn-lab/portfolio:latest
     container_name: portfolio-www
     restart: unless-stopped
-    networks:
-      - tunnel
+    ports:
+      - "10.10.0.2:3010:3000"
 
   portfolio-dev:
     image: ghcr.io/firn-lab/portfolio:dev
     container_name: portfolio-dev
     restart: unless-stopped
-    networks:
-      - tunnel
-
-networks:
-  tunnel:
-    external: true
+    ports:
+      - "10.10.0.2:3011:3000"
