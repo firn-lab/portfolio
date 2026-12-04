@@ -2,7 +2,7 @@
 import { Font } from "astro:assets";
 import Footer from "@/components/Footer.astro";
 import ThemeHead from "@/components/ThemeHead.astro";
-import SmoothScroll from "@/components/react/SmoothScroll";
+import SmoothScroll from "@/components/SmoothScroll.astro";
 import {
   EMPLOYER,
   JOB_TITLE,
@@ -90,6 +90,11 @@ const SITE_JSON_LD = {
       type="application/ld+json"
       set:html={JSON.stringify(SITE_JSON_LD)}
     />
+    <script
+      defer
+      src="https://umami.leonhebeisen.com/script.js"
+      data-website-id="38cc23bf-1b69-4bf7-9b01-12fb5ff55233"
+    />
   </head>
   <body>
     <div class="flex min-h-dvh flex-col">
@@ -99,6 +104,6 @@ const SITE_JSON_LD = {
       </main>
       <Footer />
     </div>
-    <SmoothScroll client:only="react" />
+    <SmoothScroll />
   </body>
 </html>

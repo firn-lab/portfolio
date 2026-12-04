@@ -16,7 +16,7 @@ Package manager is **pnpm** (pinned via `packageManager`; Docker uses corepack).
 
 German-language personal portfolio (Astro, shadcn/ui, TypeScript), being rebuilt from scratch in Astro. Static by default; React only for interactive islands. Tailwind CSS v4 (`@tailwindcss/vite`) for utility classes. Routes are German (`/kontakt`, `/impressum`, `/datenschutz`) except `/about`.
 
-**Don't reinvent the wheel**: before writing own code for a common problem (theming, scrolling, toggles, …), use an established library or Astro integration (e.g. `lenis/react` instead of a hand-written Lenis setup). Own code only when no maintained solution fits; check that it supports the installed Astro version.
+**Don't reinvent the wheel**: before writing own code for a common problem (theming, scrolling, toggles, …), use an established library or Astro integration (e.g. vanilla `lenis` in `src/components/SmoothScroll.astro` instead of a hand-written smooth scroll). Own code only when no maintained solution fits; check that it supports the installed Astro version.
 
 **Structure**: Astro defaults: `src/pages/` (routes), `src/layouts/Layout.astro` (head with title/description/canonical/OG/Twitter/JSON-LD/fonts/`ThemeHead`, `<main>`, `Footer`; props `title`, `description`, `noindex`), `src/components/` (`.astro`), `src/components/react/` (islands), `src/components/ui/` (shadcn). No Atomic Design here (Astro project).
 
@@ -24,7 +24,7 @@ German-language personal portfolio (Astro, shadcn/ui, TypeScript), being rebuilt
 
 **Light/dark**: `astro-themes` sets `data-theme="light|dark"` on `<html>` before first paint (localStorage `theme`, else system, fallback dark), syncs tabs and OS changes. `src/components/ThemeHead.astro` (in the layout's `<head>`) holds it plus the inline script for the browser bar colour (`THEME_COLOR` in `site.ts`). Tailwind `dark:` and the shadcn dark tokens hang on `[data-theme="dark"]`. Switch: `src/components/react/ThemeToggler.tsx` (shadcn Switch, `client:load` so it is server-rendered; state follows `data-theme`, before hydration the `dark:` classes show it on; dispatches `set-theme`).
 
-**React islands**: `@astrojs/react`. Interactive parts use shadcn components from `src/components/ui/`. React components live in `src/components/react/` (PascalCase `.tsx`) and are used from `.astro` with a `client:*` directive (`client:visible` unless it must be interactive right away; `client:only="react"` when it needs `window`/`document` while rendering, e.g. `SmoothScroll`). Prefer `.astro` + native HTML (`<dialog>`, popover, `<details>`) when no client state is needed, so React only ships where it is used.
+**React islands**: `@astrojs/react`. Interactive parts use shadcn components from `src/components/ui/`. React components live in `src/components/react/` (PascalCase `.tsx`) and are used from `.astro` with a `client:*` directive (`client:visible` unless it must be interactive right away; `client:only="react"` when it needs `window`/`document` while rendering). Prefer `.astro` + native HTML (`<dialog>`, popover, `<details>`) when no client state is needed, so React only ships where it is used.
 
 **Fonts**: Astro Fonts API in `astro.config.mjs` (Redaction 50 + Tiny5 Duo local from `src/assets/fonts/`, Inter via `fontProviders.google()`, downloaded at build and self-hosted), emitted by `<Font>` in the layout.
 

@@ -29,7 +29,7 @@ export default function Hint({ text, children }: Props) {
           {children}
         </Highlighter>
       </PopoverTrigger>
-      <PopoverContent className="max-w-[300px] text-sm">
+      <PopoverContent className="max-w-75 text-sm backdrop-blur-lg rounded shadow">
         <p>{text}</p>
       </PopoverContent>
     </Popover>

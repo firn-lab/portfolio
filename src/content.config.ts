@@ -15,7 +15,7 @@ const legal = defineCollection({
 /** About texts; words with a tooltip use `<Hint>`. */
 const about = defineCollection({
   loader: glob({ pattern: "*.mdx", base: "./src/content/about" }),
-  schema: z.object({ title: z.string(), role: z.string() }),
+  schema: z.object({ title: z.string() }),
 });
 
 export const collections = { legal, about };
