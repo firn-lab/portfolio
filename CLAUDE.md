@@ -38,6 +38,10 @@ German-language personal portfolio (Astro, shadcn/ui, TypeScript), being rebuilt
 
 Content has no placeholder mechanism: texts in `src/content/` and `src/constants/` are final and every referenced asset must exist in `public/`. A missing asset is a bug in any review and a blocker when shipping to `main` (prod, e.g. a `release/` or `hotfix/` PR).
 
+## Git workflow
+
+Solo project: no `release/` or `hotfix/` branches here. Work branches open PRs straight to `dev` and/or `main`; this overrides the global Gitflow rule for this repo. Never merge or approve PRs.
+
 ## Deployment
 
 GitHub Actions: `.github/workflows/ci.yml` (ESLint + Docker `run` build, on PRs and pushes to `main`/`dev`) gates `.github/workflows/cd.yml`, which starts via `workflow_run` after a green CI on `main`/`dev` (so the repo's default branch must stay `dev`, as `workflow_run` uses the default branch's file). CD builds the `run` target of the multi-stage `Dockerfile` (Node server `dist/server/entry.mjs` on port 3000) and pushes to GHCR (`main` → `:latest`, `dev` → `:dev`, same build), the build arg `NOINDEX=true` on `dev` puts robots noindex on every page, then redeploys via docker compose on a self-hosted runner. After a `main` deploy it pings IndexNow with the URLs from `/sitemap.xml`.
