@@ -1,10 +1,19 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Typography from "@/components/react/Typography";
+import ScrollVelocity from "@/components/ui/ScrollVelocity";
 ---
 
 <Layout title="Coming soon">
-  <section class="mx-auto grid max-w-4xl place-items-center px-4 py-32">
-    <Typography variant="h1">Coming soon</Typography>
+  <section class="flex items-center mx-auto w-full min-h-dvh justify-center px-4 py-16 sm:py-20">
+    <Typography variant="h1" as="div">
+      <ScrollVelocity
+        texts={["Coming Soon", "Website im aufbau"]}
+        client:load
+        className="font-heading"
+        fontSize={200}
+        draggable
+      />
+    </Typography>
   </section>
 </Layout>
