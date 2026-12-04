@@ -5,19 +5,20 @@ import ScrollVelocity from "@/components/ui/ScrollVelocity";
 ---
 
 <Layout title="Coming soon" fill>
-  <!-- The island is display: contents, so its root <section> is a flex item here; each row
-       is a size container and its font size follows the row height. -->
+  <!-- The island is display: contents, so its root <section> is a flex item here. Mobile: rows
+       stacked tight and centred; from sm each row is a size container and its font size follows
+       the row height. -->
   <Typography
     variant="h1"
     as="div"
-    className="flex min-h-0 grow flex-col py-6 sm:py-10 [&_section]:flex [&_section]:min-h-0 [&_section]:flex-1 [&_section]:flex-col"
+    className="flex min-h-0 grow flex-col py-6 [--row-size:30vw] sm:py-10 sm:[--row-size:min(85cqh,25cqw)] [&_section]:flex [&_section]:min-h-0 [&_section]:flex-1 [&_section]:flex-col [&_section]:justify-center"
   >
     <ScrollVelocity
       texts={["Coming Soon", "Website im Aufbau", "Coming Soon"]}
       client:load
       className="font-heading"
-      parallaxClassName="flex min-h-0 flex-1 items-center [container-type:size]"
-      fontSize="min(85cqh, 25cqw)"
+      parallaxClassName="flex items-center sm:min-h-0 sm:flex-1 sm:[container-type:size]"
+      fontSize="var(--row-size)"
       numCopies={3}
       scrollerStyle={{ filter: "none", willChange: "transform" }}
       draggable
