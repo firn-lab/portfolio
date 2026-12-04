@@ -1,1 +1,0 @@
-export { AboutBio } from "./AboutBio";

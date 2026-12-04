@@ -1,1 +1,0 @@
-export { LegalInformationPage } from "./LegalInformationPage";

@@ -2,62 +2,46 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-@AGENTS.md
-
 ## Commands
 
 Package manager is **pnpm** (pinned via `packageManager`; Docker uses corepack).
 
-- `pnpm dev` / `pnpm build` / `pnpm start` — Next.js 16 (App Router, `output: "standalone"`)
-- `pnpm lint` — ESLint 9 flat config (`eslint-config-next`)
+- `pnpm dev` / `pnpm build` (runs `astro check` first) / `pnpm preview` — Astro 7, `@astrojs/node` adapter in `standalone` mode
+- `pnpm lint` — ESLint flat config (`typescript-eslint` + `eslint-plugin-astro`)
+- `pnpm format` — Prettier (`prettier-plugin-astro`)
 - No test runner is configured.
+- TypeScript stays on 6.x: `astro check` and `typescript-eslint` don't support TS 7 yet.
 
 ## Architecture
 
-German-language personal portfolio (Next.js 16, React 19, Tailwind v4, TypeScript). Routes are German (`/kontakt`, `/impressum`, `/datenschutz`) except `/about`.
+German-language personal portfolio (Astro, shadcn/ui, TypeScript), being rebuilt from scratch in Astro. Static by default; React only for interactive islands. Tailwind CSS v4 (`@tailwindcss/vite`) for utility classes. Routes are German (`/kontakt`, `/impressum`, `/datenschutz`) except `/about`.
 
-**Pages are thin.** Each `src/app/<route>/page.tsx` only renders a component from `src/components/pages/` and sets its `metadata` from the page's constant.
+**Don't reinvent the wheel**: before writing own code for a common problem (theming, scrolling, toggles, …), use an established library or Astro integration (e.g. vanilla `lenis` in `src/components/SmoothScroll.astro` instead of a hand-written smooth scroll). Own code only when no maintained solution fits; check that it supports the installed Astro version.
 
-**Atomic layout under `src/components/`**: `atoms` → `molecules` → `organisms` → `templates` → `pages` (+ `providers`). `atoms/` is flat and page-independent and imports only `ui/`, never another atom; `molecules/` and `organisms/` are split per page area (`home`, `about`, `contact`, `layout`). A level only imports from the levels below it; a component that needs another of its own level belongs one level up. Parts only one organism uses sit in its folder (e.g. `organisms/layout/Nav/PunktMenu/`).
+**Structure**: Astro defaults: `src/pages/` (routes), `src/layouts/Layout.astro` (head with title/description/canonical/OG/Twitter/JSON-LD/fonts/`ThemeHead`, `<main>`, `Footer`; props `title`, `description`, `noindex`), `src/components/` (`.astro`), `src/components/react/` (islands), `src/components/ui/` (shadcn). No Atomic Design here (Astro project).
 
-**Files & names**: one PascalCase folder per component, `atoms/Button/{Button.tsx,index.ts}`, imported via the folder (`@/components/atoms/Button`). `index.ts` re-exports what the component file exports (several for e.g. `Typography`, `Logo`), no barrel per level. Files only one component uses sit next to it (e.g. `molecules/home/HeroScene/terminalScene.ts`), except hooks. Suffixes only on `XPage` and `XTemplate`. Files outside `components/` are camelCase (`useMediaQuery.ts`, `initScripts.ts`); `ui/` keeps the CLI's kebab-case names.
+**Styling**: shadcn/ui (`components.json`: style `base-lyra` on Base UI, base colour `neutral`, icon library `hugeicons`) + Tailwind classes; layout is plain HTML with Tailwind (`.astro` and `.tsx` alike). Text uses `src/components/react/Typography.tsx` (cva variants `h1`–`h4`, `p`, `lead`, `quote`; `as` overrides the element, spacing via `className`), in `.astro` without a `client:*` directive (static HTML) and in `MDX_COMPONENTS`; no hand-written heading/text classes. `src/components/ui/` is vendored shadcn code: add via `pnpm dlx shadcn@latest add <name>`, don't edit it, adapt from outside (`className`). `src/styles/global.css` holds the shadcn tokens (`--background`, `--foreground`, `--primary`, `--muted-foreground`, …; use them as `bg-background`, `text-primary`, …, never raw colours), the font mapping in `@theme inline` (`font-sans` Inter, `font-heading` Redaction, `font-mono` Tiny5) and the `link` utility (shadcn has no link component). Primary: red #b91c1c in light (AA on #fafafa), green #4fd88a in dark (on #000).
 
-`ui/` holds shadcn-style primitives (`components.json`: style `base-nova`, `@base-ui/react`, lucide icons, `@magicui` and `@react-bits` registries). Add shadcn components with the `shadcn` CLI so aliases (`@/components`, `@/lib/utils`, `@/hooks`) resolve.
+**Light/dark**: `astro-themes` sets `data-theme="light|dark"` on `<html>` before first paint (localStorage `theme`, else system, fallback dark), syncs tabs and OS changes. `src/components/ThemeHead.astro` (in the layout's `<head>`) holds it plus the inline script for the browser bar colour (`THEME_COLOR` in `site.ts`). Tailwind `dark:` and the shadcn dark tokens hang on `[data-theme="dark"]`. Switch: `src/components/react/ThemeToggler.tsx` (shadcn Switch, `client:load` so it is server-rendered; state follows `data-theme`, before hydration the `dark:` classes show it on; dispatches `set-theme`).
 
-**`ui/` is vendored library code** (shadcn / Magic UI / React Bits, imported by the owner): handle with caution. Don't refactor, restyle or rewrite those files; adapt them from outside (wrapper in `atoms/`, `className`). Edit one only when the owner explicitly asks.
+**React islands**: `@astrojs/react`. Interactive parts use shadcn components from `src/components/ui/`. React components live in `src/components/react/` (PascalCase `.tsx`) and are used from `.astro` with a `client:*` directive (`client:visible` unless it must be interactive right away; `client:only="react"` when it needs `window`/`document` while rendering). Prefer `.astro` + native HTML (`<dialog>`, popover, `<details>`) when no client state is needed, so React only ships where it is used.
 
-**Buttons**: use `atoms/Button` for every button-like action (variants: shadcn `default`/`outline`/`ghost`, plus `text` and `interactive`; links go through `render={<Link href />}` with `nativeButton={false}`). Don't use `ui/button` or `buttonVariants` directly, except to style `ui/` components that own their own element (e.g. `AnimatedThemeToggler`).
+**Fonts**: Astro Fonts API in `astro.config.mjs` (Redaction 50 + Tiny5 Duo local from `src/assets/fonts/`, Inter via `fontProviders.google()`, downloaded at build and self-hosted), emitted by `<Font>` in the layout.
 
-**Hooks**: every custom hook lives in `src/hooks/`, even with a single user. Components hold no listeners or observers of their own (`addEventListener`, `IntersectionObserver`, `ResizeObserver`, …); that logic always goes into a hook (`ui/` excepted). Before adding a hook, check whether an existing one covers the same theme and generalize it instead of adding a second: viewport → `useInView`, window events → `useWindowEvent`. Specific ones (`useThreeScene`, `useScrollProgress`) build on these where they can.
+**Icons**: Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`, e.g. `<HugeiconsIcon icon={Github01Icon} size={20} />`), used in `.astro` **without** a `client:*` directive, so they render to static SVG with no JS. No Lucide, no Radix Icons, no other icon set.
 
-**Shell**: `app/layout.tsx` → `MainTemplate` (`SmoothScroll` (Lenis), `Nav`, `Footer`). Page transitions come from `Reveal` (`atoms/Reveal`, CSS in `globals.css`), which replays on every route change.
+**Content**: Content Collections in `src/content.config.ts` (schemas via `astro/zod`). `src/content/legal/*.mdx` → `src/pages/[legal].astro` (file name = route, frontmatter `title`/`description`). Markdown elements map to styled HTML via `MDX_COMPONENTS` (`src/components/react/mdxComponents.tsx`, `<Content components={MDX_COMPONENTS} />`). `src/content/about/about.mdx` (frontmatter `title`/`role`; tooltip words via `<Hint text="…">`, no import or directive: `AboutSection` registers `src/components/Hint.astro`, which hydrates `src/components/react/Hint.tsx` (shadcn Popover island) whose word gets a Magic UI `Highlighter` marker in primary when scrolled into view; plain Markdown links there get a drawn underline because `AboutSection` maps `a` to `src/components/HighlightLink.astro`, which hydrates the Highlighter, as `MDX_COMPONENTS` renders static). Site-wide config stays code: `src/constants/site.ts` (name, URLs, socials, theme-color), `nav.ts`, `skills.ts`. The `@/*` alias points to `src/`.
 
-**Transitions**: CSS first. Hover, press and state changes are Tailwind transitions on the `--ease-*` tokens; enter/exit of elements that stay mounted toggles `inert` and styles the hidden state with `inert:` (e.g. the punkt menu's `<nav>`), elements that mount use `starting:`. `motion` only in the vendored `ui/` components that ship with it. Reduced motion comes from `motion-safe:`/`motion-reduce:` or `useMediaQuery("(prefers-reduced-motion: reduce)")`. No other animation libraries, except GSAP, which only the vendored React Bits `ui/text-type.tsx` (the hero's typewriter, via `atoms/TypedText`) uses; its lint rules are switched off for that file in `eslint.config.mjs`, not in the file.
-
-**Server side**: `src/server/` (`"use server"` entries the client calls, e.g. `sendContact`; export only those functions, each is a public POST endpoint), `src/validation/` (Yup schemas shared by form and server, plus the generic `validate` helper), `src/services/` (external APIs, e.g. Resend in `mail.ts`), `src/types/` (shared types). `src/lib/` holds only generic helpers (`utils`, theme, fonts, seo).
-
-**Single sources of truth**
-
-- `src/constants/nav.ts` — `NAV_LINKS` (and the other links); `getNavLink(pathname)` in `src/lib/nav.ts` picks the current one.
-- `src/constants/site.ts` + `src/lib/seo.ts` — site name, URLs, social links, metadata, JSON-LD, theme-color. `sitemap.ts`/`robots.ts` build on these.
-- `src/lib/initScripts.ts` — pre-hydration theme script.
-- `src/components/atoms/Typography` — `Display`/`Headline`/… (cva variants); use these instead of raw heading classes.
-
-**Theming**: Colors are CSS variables in `src/app/globals.css` (`:root` = dark, `[data-theme="light"]` = light), exposed as Tailwind tokens (`bg-bg`, `text-fg`, `bg-accent`, `border-line`, …). The `@theme inline` block resets `--color-*`, so **default Tailwind palette colors don't exist** — use only the tokens. Display sizes (`text-display`, `text-headline`, …) and `ease-spring` are also defined there. The theme is applied before hydration by `THEME_INIT_SCRIPT` (reads `localStorage.theme`) in `layout.tsx`; `<html>` uses `suppressHydrationWarning`.
-
-**Assets**: `public/<area>/<kebab-name>` grouped by page area (e.g. `projects/recur/home.png`, `about/portrait.jpg`); site-wide files (`logo.svg`, copied by the `Dockerfile`) stay at the root. The share image is generated by `src/app/opengraph-image.tsx` (`next/og`) from the hero texts; its fonts in `src/assets/fonts/` are subset to the glyphs it uses, so re-fetch them (Google Fonts `text=`) when those texts change.
-
-## 3D & animations
-
-- **Self-built 3D**: plain three.js ([threejs.org](https://threejs.org), no React Three Fiber / drei), scene: the hero's code window (`atoms/ThreeCanvas`, `molecules/home/HeroScene/terminalScene.ts`). Addons come from `three/addons/...`. Put the reusable canvas in `atoms/` (a client component that creates the `WebGLRenderer` on a `<canvas>` ref in `useEffect`, handles resize and the render loop, and disposes renderer, geometries and materials on unmount) and each scene in one folder `molecules/<area>/<X>Scene/`: the scene objects (plain functions that build meshes into a `THREE.Scene`, e.g. `terminalScene.ts`), the canvas component using `ThreeCanvas` (e.g. `TerminalCanvas.tsx`) and the exported `next/dynamic` (`ssr: false`) loader (e.g. `HeroScene.tsx`), so three.js stays a client-only chunk that loads where a scene actually renders (three.js is heavy; one canvas per scene, never a second one for another breakpoint), take colors from the CSS tokens so they follow the theme, and respect reduced motion.
-- **Other tools**: plain three.js is the default. Propose a different tool only if it clearly wins (bundle size, licence, DX) and ask before adopting it. No tools with watermarks or paywalled exports (Spline was dropped for that).
-- **3D text in the site font**: three's `TextGeometry` + `FontLoader` (`three/addons/...`) need a typeface JSON; convert the TTF with opentype.js into the facetype.js format, subset to the needed characters, keep the font's copyright/licence fields. Google Fonts serves a static TTF per weight from `https://fonts.googleapis.com/css2?family=<Family>:wght@<weight>` when fetched without a browser user agent (e.g. `curl`).
-- **Predefined animations**: React Bits (`@react-bits` registry, licence MIT + Commons Clause: fine on the site, never sell or redistribute the components themselves). Install with `pnpm dlx shadcn@latest add @react-bits/<Name>-TS-TW`, then: move the file it creates (`components/<Name>.tsx`) to `ui/<kebab-name>.tsx`, revert any change the CLI made to pinned deps (e.g. a `three` downgrade), and add the header `// React Bits (reactbits.dev), MIT + Commons Clause, (c) David Haz`, the only edit allowed to that file. Theme it through its props from a wrapper in `atoms/`/`molecules/` (e.g. `atoms/FuzzyText`).
+**Assets**: `public/<area>/<kebab-name>` grouped by page area (e.g. `projects/recur/home.png`, `about/portrait.jpg`); site-wide files (`logo.svg`) stay at the root. Fonts live in `src/assets/fonts/` with their OFL licence files.
 
 ## Reviews
 
-Content has no placeholder mechanism: texts in `src/constants/*` are final and every referenced asset must exist in `public/`. A missing asset is a bug in any review and a blocker when shipping to `main` (prod, e.g. a `release/` or `hotfix/` PR).
+Content has no placeholder mechanism: texts in `src/content/` and `src/constants/` are final and every referenced asset must exist in `public/`. A missing asset is a bug in any review and a blocker when shipping to `main` (prod, e.g. a `release/` or `hotfix/` PR).
+
+## Git workflow
+
+Solo project: no `release/` or `hotfix/` branches here. Work branches open PRs straight to `dev` and/or `main`; this overrides the global Gitflow rule for this repo. Never merge or approve PRs.
 
 ## Deployment
 
-GitHub Actions: `.github/workflows/ci.yml` (ESLint + Docker `run` build, on PRs and pushes to `main`/`dev`) gates `.github/workflows/cd.yml`, which starts via `workflow_run` after a green CI on `main`/`dev` (so the repo's default branch must stay `dev`, as `workflow_run` uses the default branch's file). CD builds the multi-stage `Dockerfile` and pushes to GHCR (`main` → `:latest` with target `run`, `dev` → `:dev` with target `dev`, runs `pnpm dev`), then redeploys via docker compose on a self-hosted runner. `next.config.ts` whitelists `dev.leonhebeisen.com` in `allowedDevOrigins`.
+GitHub Actions: `.github/workflows/ci.yml` (ESLint + Docker `run` build, on PRs and pushes to `main`/`dev`) gates `.github/workflows/cd.yml`, which starts via `workflow_run` after a green CI on `main`/`dev` (so the repo's default branch must stay `dev`, as `workflow_run` uses the default branch's file). CD builds the `run` target of the multi-stage `Dockerfile` (Node server `dist/server/entry.mjs` on port 3000) and pushes to GHCR (`main` → `:latest`, `dev` → `:dev`, same build), the build arg `NOINDEX=true` on `dev` puts robots noindex on every page, then redeploys via docker compose on a self-hosted runner. After a `main` deploy it pings IndexNow with the URLs from `/sitemap.xml`.

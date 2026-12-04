@@ -1,1 +1,0 @@
-export { Sticker } from "./Sticker";

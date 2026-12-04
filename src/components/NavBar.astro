@@ -1,0 +1,31 @@
+---
+import ThemeToggler from "@/components/react/ThemeToggler";
+import { SITE_NAME } from "@/constants/site";
+
+const path = Astro.url.pathname;
+---
+
+<header>
+  <nav
+    class="sticky top-4 z-50 flex items-center justify-between p-5 md:mx-auto md:w-full"
+    aria-label="Hauptnavigation"
+  >
+    <a
+      href="/"
+      aria-current={path === "/" ? "page" : undefined}
+      class="size-10 bg-foreground [mask:url(/logo.svg)_center/contain_no-repeat]"
+      aria-hidden="true"
+      tabindex="-1"
+    ></a>
+    <a
+      href="/"
+      aria-current={path === "/" ? "page" : undefined}
+      class="font-heading text-lg"
+    >
+      {SITE_NAME}
+    </a>
+    <span class="flex items-center gap-3">
+      <ThemeToggler client:load />
+    </span>
+  </nav>
+</header>
