@@ -15,6 +15,7 @@ const path = Astro.url.pathname;
       aria-current={path === "/" ? "page" : undefined}
       class="size-10 bg-foreground [mask:url(/logo.svg)_center/contain_no-repeat]"
       aria-hidden="true"
+      tabindex="-1"
     ></a>
     <a
       href="/"
