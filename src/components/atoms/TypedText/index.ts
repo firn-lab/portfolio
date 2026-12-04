@@ -1,1 +1,0 @@
-export { TypedText } from "./TypedText";

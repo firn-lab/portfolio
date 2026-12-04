@@ -1,0 +1,11 @@
+---
+import HintIsland from "@/components/react/Hint";
+
+/** `<Hint text="…">` in about.mdx without import or directive; registered in AboutSection, hydrates the React Hint here. */
+type Props = { text: string };
+const { text } = Astro.props;
+---
+
+<HintIsland client:visible text={text}>
+  <slot />
+</HintIsland>

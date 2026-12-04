@@ -1,0 +1,109 @@
+---
+import { Font } from "astro:assets";
+import Footer from "@/components/Footer.astro";
+import ThemeHead from "@/components/ThemeHead.astro";
+import SmoothScroll from "@/components/SmoothScroll.astro";
+import {
+  EMPLOYER,
+  JOB_TITLE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  SOCIAL_LINKS,
+} from "@/constants/site";
+import "@/styles/global.css";
+import NavBar from "@/components/NavBar.astro";
+
+type Props = {
+  /** Page title without the site name; omitted on the start page. */
+  title?: string;
+  description?: string;
+  /** Keeps the page out of search results (legal pages). */
+  noindex?: boolean;
+};
+
+const { title, description = SITE_DESCRIPTION, noindex } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+// NOINDEX is a Docker build arg: keeps dev.leonhebeisen.com out of search results
+const robots = noindex || import.meta.env.NOINDEX === "true";
+
+const PERSON = { "@id": `${SITE_URL}/#person` };
+
+/** Person and WebSite structured data, on every page. */
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      ...PERSON,
+      name: SITE_NAME,
+      url: SITE_URL,
+      image: `${SITE_URL}/about/portrait.jpg`,
+      jobTitle: JOB_TITLE,
+      worksFor: { "@type": "Organization", name: EMPLOYER },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bern",
+        addressCountry: "CH",
+      },
+      knowsAbout: ["Java", "Spring Boot", "React", "TypeScript", "Next.js"],
+      sameAs: SOCIAL_LINKS,
+    },
+    {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: "de-CH",
+      publisher: PERSON,
+    },
+  ],
+};
+---
+
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    {robots && <meta name="robots" content="noindex" />}
+    <ThemeHead />
+    <!-- the site has its own light/dark themes; stops Dark Reader from rewriting them -->
+    <meta name="darkreader-lock" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <Font cssVariable="--font-redaction" preload />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-tiny5" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(SITE_JSON_LD)}
+    />
+    <script
+      defer
+      src="https://umami.leonhebeisen.com/script.js"
+      data-website-id="38cc23bf-1b69-4bf7-9b01-12fb5ff55233"
+    />
+  </head>
+  <body>
+    <div class="flex min-h-dvh flex-col">
+      <NavBar />
+      <main id="main" class="grow">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <SmoothScroll />
+  </body>
+</html>
